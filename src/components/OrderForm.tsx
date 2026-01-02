@@ -20,26 +20,24 @@ export default function OrderForm() {
         setLoading(true);
 
         // Placeholder for Google Apps Script URL
-        const GAS_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+        const GAS_URL = 'https://script.google.com/macros/s/AKfycbyKw29bDPkl6MzWd0Gv6FpnX_j_Z8ZEFJoClDY7Qf2iTFbmFBjHiJ9LXsWKp6CfmTlgWw/exec';
         // Placeholder for Business WhatsApp Number (57 for Colombia)
         const BUSINESS_PHONE = '573000000000';
 
         // 1. Send data to Google Sheet via GAS
         try {
-            // Commented out to prevent actual fetch errors in demo
-            /* 
-             await fetch(GAS_URL, {
-                 method: 'POST',
-                 mode: 'no-cors', // Important for GAS
-                 headers: {
-                     'Content-Type': 'application/json',
-                 },
-                 body: JSON.stringify(formData)
-             });
-            */
-            console.log("Simulating fetch to GAS:", formData);
+            await fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Essential for Google Apps Script Web Apps
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+            console.log("Data sent to Google Sheets");
         } catch (error) {
             console.error("Error saving data", error);
+            // Continue flow even if Sheet fails to ensure user reaches WhatsApp
         }
 
         // 2. Format WhatsApp Message
